@@ -1,0 +1,425 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Tania</title>
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: black;
+    height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  /* Infinite Love You background */
+  .love-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 20px,
+      rgba(255,0,0,0.1) 20px,
+      rgba(255,0,0,0.1) 40px
+    ), 
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 20px,
+      rgba(255,0,0,0.1) 20px,
+      rgba(255,0,0,0.1) 40px
+    );
+    animation: moveBg 20s linear infinite;
+    z-index: 0;
+  }
+  @keyframes moveBg {
+    0% {transform: translate(0,0);}
+    100% {transform: translate(-50%, -50%);}
+  }
+
+  /* Scrolling Love You Text Layer */
+  .love-texts {
+    position: absolute;
+    top: 0; left: 0;
+    width: 200%;
+    height: 200%;
+    background-image: radial-gradient(circle, rgba(255,0,0,0.15) 1px, transparent 1px);
+    background-size: 50px 50px;
+    color: red;
+    font-size: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    opacity: 0.2;
+    animation: scrollText 30s linear infinite;
+    z-index: 0;
+  }
+  @keyframes scrollText {
+    from {transform: translateY(0);}
+    to {transform: translateY(-50%);}
+  }
+
+  /* Center message */
+  .message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    font-weight: bold;
+    color: pink;
+    text-shadow: 0 0 15px hotpink, 0 0 30px red;
+    z-index: 2;
+    opacity: 0;
+    animation: fade 4s ease-in-out forwards;
+  }
+  @keyframes fade {
+    0% {opacity: 0;}
+    20% {opacity: 1;}
+    80% {opacity: 1;}
+    100% {opacity: 0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="love-bg"></div>
+<div class="love-texts" id="loveTexts"></div>
+<canvas id="fireworks"></canvas>
+<div class="message" id="message"></div>
+
+<script>
+  // Fill infinite Love You background text
+  const loveTextsDiv = document.getElementById('loveTexts');
+  for(let i = 0; i < 500; i++){
+    const span = document.createElement('span');
+    span.textContent = "You Love ";
+    loveTextsDiv.appendChild(span);
+  }
+
+  // Fireworks
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  let fireworks = [];
+
+  class Firework {
+    constructor(x, y, color) {
+      this.x = x;
+      this.y = y;
+      this.color = color;
+      this.particles = [];
+      for (let i = 0; i < 100; i++) {
+        const angle = Math.random() * 2 * Math.PI;
+        const speed = Math.random() * 5 + 2;
+        this.particles.push({
+          x: this.x,
+          y: this.y,
+          dx: Math.cos(angle) * speed,
+          dy: Math.sin(angle) * speed,
+          life: 100
+        });
+      }
+    }
+    draw() {
+      this.particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      });
+    }
+    update() {
+      this.particles.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+        p.dy += 0.02;
+        p.life--;
+      });
+      this.particles = this.particles.filter(p => p.life > 0);
+    }
+  }
+
+  function loop() {
+    ctx.fillStyle = "rgba(0,0,0,0.2)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    fireworks.forEach((fw, i) => {
+      fw.update();
+      fw.draw();
+      if (fw.particles.length === 0) {
+        fireworks.splice(i, 1);
+      }
+    });
+    requestAnimationFrame(loop);
+  }
+
+  function spawnFirework() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.5;
+    const colors = ['pink', 'red', 'hotpink', 'white'];
+    fireworks.push(new Firework(x, y, colors[Math.floor(Math.random()*colors.length)]));
+  }
+
+  setInterval(spawnFirework, 800);
+  loop();
+
+  // Rotating romantic messages
+  const messages = [
+    "🎉 Happy Birthday Tania 🎉",
+    "❤️ You are my everything ❤️",
+    "💕 My heart belongs to you 💕",
+    "🌹 Love You Forever 🌹",
+    "💖 You make my world beautiful 💖",
+    "💍 I want to be with you forever 💍"
+  ];
+  let msgIndex = 0;
+  const messageDiv = document.getElementById('message');
+
+  function showMessage() {
+    messageDiv.textContent = messages[msgIndex];
+    messageDiv.style.animation = "none";
+    void messageDiv.offsetWidth; // restart animation
+    messageDiv.style.animation = "fade 4s ease-in-out forwards";
+    msgIndex = (msgIndex + 1) % messages.length;
+  }
+  showMessage();
+  setInterval(showMessage, 4500);
+
+</script>
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Happy Birthday Tania</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    overflow: hidden;
+    background: black;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* Infinite Love You background */
+  .love-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 200vw;
+    height: 200vh;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 1.25rem,
+      rgba(255,0,0,0.1) 1.25rem,
+      rgba(255,0,0,0.1) 2.5rem
+    ), 
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 1.25rem,
+      rgba(255,0,0,0.1) 1.25rem,
+      rgba(255,0,0,0.1) 2.5rem
+    );
+    animation: moveBg 20s linear infinite;
+    z-index: 0;
+  }
+  @keyframes moveBg {
+    0% {transform: translate(0,0);}
+    100% {transform: translate(-50%, -50%);}
+  }
+
+  /* Scrolling Love You Text Layer */
+  .love-texts {
+    position: absolute;
+    top: 0; left: 0;
+    width: 200vw;
+    height: 200vh;
+    background-image: radial-gradient(circle, rgba(255,0,0,0.15) 0.125rem, transparent 0.125rem);
+    background-size: 3.125rem 3.125rem;
+    color: red;
+    font-size: 1.375rem; /* ~22px */
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    opacity: 0.2;
+    animation: scrollText 30s linear infinite;
+    z-index: 0;
+    user-select: none;
+  }
+  @keyframes scrollText {
+    from {transform: translateY(0);}
+    to {transform: translateY(-50%);}
+  }
+
+  /* Center message */
+  .message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 6vw;
+    max-font-size: 3rem;
+    font-weight: 700;
+    color: pink;
+    text-shadow: 0 0 0.9rem hotpink, 0 0 1.8rem red;
+    z-index: 2;
+    opacity: 0;
+    animation: fade 4s ease-in-out forwards;
+    white-space: nowrap;
+    user-select: none;
+  }
+  @keyframes fade {
+    0% {opacity: 0;}
+    20% {opacity: 1;}
+    80% {opacity: 1;}
+    100% {opacity: 0;}
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 768px) {
+    .love-texts {
+      font-size: 1rem;
+      background-size: 2.5rem 2.5rem;
+    }
+    .message {
+      font-size: 8vw;
+    }
+  }
+  @media (max-width: 480px) {
+    .love-texts {
+      font-size: 0.875rem;
+      background-size: 2rem 2rem;
+    }
+    .message {
+      font-size: 6vw;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="love-bg"></div>
+<div class="love-texts" id="loveTexts"></div>
+<canvas id="fireworks"></canvas>
+<div class="message" id="message"></div>
+
+<script>
+  // Fill infinite Love You background text
+  const loveTextsDiv = document.getElementById('loveTexts');
+  for(let i = 0; i < 500; i++){
+    const span = document.createElement('span');
+    span.textContent = "You Love ";
+    loveTextsDiv.appendChild(span);
+  }
+
+  // Fireworks setup
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', () => {
+    resizeCanvas();
+  });
+
+  let fireworks = [];
+
+  class Firework {
+    constructor(x, y, color) {
+      this.x = x;
+      this.y = y;
+      this.color = color;
+      this.particles = [];
+      for (let i = 0; i < 100; i++) {
+        const angle = Math.random() * 2 * Math.PI;
+        const speed = Math.random() * 5 + 2;
+        this.particles.push({
+          x: this.x,
+          y: this.y,
+          dx: Math.cos(angle) * speed,
+          dy: Math.sin(angle) * speed,
+          life: 100
+        });
+      }
+    }
+    draw() {
+      this.particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      });
+    }
+    update() {
+      this.particles.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+        p.dy += 0.02;
+        p.life--;
+      });
+      this.particles = this.particles.filter(p => p.life > 0);
+    }
+  }
+
+  function loop() {
+    ctx.fillStyle = "rgba(0,0,0,0.2)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    fireworks.forEach((fw, i) => {
+      fw.update();
+      fw.draw();
+      if (fw.particles.length === 0) {
+        fireworks.splice(i, 1);
+      }
+    });
+    requestAnimationFrame(loop);
+  }
+
+  function spawnFirework() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.5;
+    const colors = ['pink', 'red', 'hotpink', 'white'];
+    fireworks.push(new Firework(x, y, colors[Math.floor(Math.random()*colors.length)]));
+  }
+
+  setInterval(spawnFirework, 800);
+  loop();
+
+  // Rotating romantic messages
+  const messages = [
+    "🎉 Happy Birthday Tania 🎉",
+    "❤️ You are my everything ❤️",
+    "💕 My heart belongs to you 💕",
+    "🌹 Love You Forever 🌹",
+    "💖 You make my world beautiful 💖",
+    "💍 I want to be with you forever 💍"
+  ];
+  let msgIndex = 0;
+  const messageDiv = document.getElementById('message');
+
+  function showMessage() {
+    messageDiv.textContent = messages[msgIndex];
+    messageDiv.style.animation = "none";
+    void messageDiv.offsetWidth; // restart animation
+    messageDiv.style.animation = "fade 4s ease-in-out forwards";
+    msgIndex = (msgIndex + 1) % messages.length;
+  }
+  showMessage();
+  setInterval(showMessage, 4500);
+
+</script>
+</body>
+</html>
